@@ -1,0 +1,52 @@
+* Installation et configuration
+
+1. Télécharger la dernière version de WildFly et la dézipper à
+   l'endroit adéquat (par exemple =~/bin/=).
+
+2. Relativement au répertoire de WildFly, exécuter
+   =./bin/standalone.sh= ou =./bin/standalone.bat= selon l'OS.
+
+3. Se rendre sur =http://localhost:8080= ; l'interface de WildFly
+   devrait être visible.
+
+4. Lancer l'interface CLI : =./bin/jboss-cli.sh= ou
+   =./bin/jboss-cli.bat=.
+
+5. Reproduire l'interaction suivante :
+
+   #+BEGIN_EXAMPLE
+     [disconnected /] connect
+     [standalone@localhost:9990 /] shutdown
+     # Ici relancer le serveur !
+     [disconnected /] connect
+     [standalone@localhost:9990 /] reload
+     [standalone@localhost:9990 /]
+   #+END_EXAMPLE
+
+6. Si tout fonctionne bien, créer un utilisateur en lançant le script
+   =./bin/add-user.sh= ou =./bin/add-user.bat= et ajouter un nouvel
+   utilisateur de type « management ».
+
+7. Se connecter sur =http://localhost:9990/= et explorer l'interface.
+
+* JBoss Tools
+
+1. Dans Eclipse, cliquer sur =Help > Install New Software...=.
+
+2. Ajouter JBoss Tools :
+
+   =http://download.jboss.org/jbosstools/oxygen/development/updates/=
+
+   Attention à installer la bonne version selon votre version
+   d'Eclipse (ici Oxygen).
+
+3. Filtrer les résultats en entrant =jboss as= et installer =JBoss AS,
+   WildFly & EAP Server Tools= dans la catégorie =Abridged JBoss
+   Tools=.
+
+4. Ajouter WildFly à Eclipse et tester son intégration. Aboutir
+   idéalement sur une ligne similaire :
+
+   #+BEGIN_EXAMPLE
+   09:16:22,098 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 13.0.0.Final (WildFly Core 5.0.0.Final) started in 4740ms - Started 290 of 511 services (308 services are lazy, passive or on-demand)
+   #+END_EXAMPLE
