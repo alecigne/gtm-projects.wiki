@@ -1,0 +1,14 @@
+Test des WebServices SOAP :
+
+1. Télécharger et installer [[https://www.soapui.org/downloads/soapui.html][SoapUI]].
+
+2. Au cas où, désactiver le proxy :
+
+   #+BEGIN_EXAMPLE
+   File > Preferences > Proxy Settings > None
+   #+END_EXAMPLE
+
+3. Créer un nouveau projet SOAP avec l'URL du WSDL.
+
+4. Double-cliquer sur la requête et la soumettre : une réponse devrait
+   être obtenue.
